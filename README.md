@@ -12,6 +12,15 @@ AI projects often require downloading tens of GBs of model files. If every proje
 - Project directories reference cache files via hard links
 - Hard links: multiple paths point to the **same physical file** on disk — no extra space consumed
 
+## Applicable Scenario
+
+ModelScope and HuggingFace already have built-in local caching to avoid redundant downloads — models are stored once in a central cache directory. This solution builds on top of that caching layer and is designed for the following scenarios:
+
+- You run model loading code with a custom cache directory via `cache_dir` parameter or `HF_HOME` / `MODELSCOPE_CACHE` environment variables
+- You use `HF_HUB_OFFLINE=1` to force offline mode, relying entirely on cached models
+
+**What these scripts add:** Even with the native cache, each project still needs a way to reference model files. Simply copying them wastes disk space. These scripts create **hard links** from the shared cache to your project's `ckpts/` directory — same physical files, zero extra disk usage, and compatible with any loading code that reads from a local directory.
+
 ## Supported Platforms
 
 | Platform | File Identity | Hard Link Command |
