@@ -1,0 +1,12 @@
+# ============================================
+# Model download commands
+# Format: <cli> download <model_id> --local_dir <target_dir>
+# Supported: modelscope, huggingface-cli
+# ============================================
+
+# --- modelscope models ---
+modelscope download muse/openai-clip-vit-large-patch14 --local_dir ckpts/clip-vit-large-patch14
+modelscope download Qwen/Qwen3-8B --local_dir ckpts/Qwen3-8B
+
+# --- huggingface models ---
+huggingface-cli download Text2MotionPrompter/Text2MotionPrompter --local_dir ckpts/Text2MotionPrompter
